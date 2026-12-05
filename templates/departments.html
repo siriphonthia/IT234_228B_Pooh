@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}แผนก{% endblock %}
+{% block content %}
+<h1>แผนก</h1>
+<div class="card scroll"><table>
+  <thead><tr><th>ชื่อแผนก</th><th>ที่ตั้ง</th><th>จำนวนพนักงาน</th><th>ใบแจ้งซ่อมรวม</th></tr></thead>
+  <tbody>{% for d in rows %}
+  <tr><td>{{ d.dept_name }}</td><td>{{ d.floor_loc }}</td><td>{{ d.emp_count }}</td><td>{{ d.req_count }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

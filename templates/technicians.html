@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}ช่าง{% endblock %}
+{% block content %}
+<h1>ช่างซ่อมบำรุง</h1>
+<div class="card scroll"><table>
+  <thead><tr><th>ชื่อ</th><th>ความถนัด</th><th>โทรศัพท์</th><th>งานทั้งหมด</th><th>งานที่ยังไม่เสร็จ</th></tr></thead>
+  <tbody>{% for t in rows %}
+  <tr><td>{{ t.tech_name }}</td><td>{{ t.specialty }}</td><td>{{ t.phone }}</td><td>{{ t.job_count }}</td><td>{{ t.open_jobs or 0 }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

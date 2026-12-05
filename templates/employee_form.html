@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ 'แก้ไข' if e else 'เพิ่ม' }}พนักงาน{% endblock %}
+{% block content %}
+<h1>{{ 'แก้ไขพนักงาน' if e else 'เพิ่มพนักงาน' }}</h1>
+<form class="card" method="post" style="max-width:560px">
+  <label for="emp_name">ชื่อ-นามสกุล</label>
+  <input id="emp_name" name="emp_name" required value="{{ e.emp_name if e else '' }}">
+  <label for="position">ตำแหน่ง</label>
+  <input id="position" name="position" required value="{{ e.position if e else '' }}">
+  <label for="dept_id">แผนก</label>
+  <select id="dept_id" name="dept_id" required>
+    {% for d in depts %}<option value="{{ d.dept_id }}" {{ 'selected' if e and e.dept_id==d.dept_id }}>{{ d.dept_name }}</option>{% endfor %}
+  </select>
+  <label for="email">อีเมล</label>
+  <input id="email" type="email" name="email" required value="{{ e.email if e else '' }}">
+  <p style="margin-top:18px"><button class="btn" type="submit">บันทึก</button>
+     <a class="btn ghost" href="{{ url_for('employees_list') }}">ยกเลิก</a></p>
+</form>
+{% endblock %}

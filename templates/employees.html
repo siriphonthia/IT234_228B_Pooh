@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}พนักงาน{% endblock %}
+{% block content %}
+<h1>พนักงานผู้แจ้งซ่อม</h1>
+<div class="toolbar"><span class="sp"></span><a class="btn" href="{{ url_for('employee_add') }}">เพิ่มพนักงาน</a></div>
+<div class="card scroll"><table>
+  <thead><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>แผนก</th><th>อีเมล</th><th>ใบแจ้งซ่อม</th><th></th></tr></thead>
+  <tbody>{% for e in rows %}
+  <tr><td>{{ e.emp_name }}</td><td>{{ e.position }}</td><td>{{ e.dept_name }}</td><td>{{ e.email }}</td><td>{{ e.req_count }}</td>
+    <td style="white-space:nowrap">
+      <a class="btn ghost sm" href="{{ url_for('employee_edit', eid=e.employee_id) }}">แก้ไข</a>
+      <form class="inline" method="post" action="{{ url_for('employee_delete', eid=e.employee_id) }}"
+            onsubmit="return confirm('ลบพนักงาน {{ e.emp_name }} ใช่หรือไม่?')">
+        <button class="btn danger sm" type="submit">ลบ</button></form>
+    </td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

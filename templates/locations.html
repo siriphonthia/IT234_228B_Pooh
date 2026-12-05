@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}อาคารและห้อง{% endblock %}
+{% block content %}
+<h1>อาคารและห้อง</h1>
+<div class="card scroll"><table>
+  <thead><tr><th>อาคาร</th><th>จำนวนชั้น</th><th>โซน</th><th>ห้อง</th><th>ชั้น</th><th>ประเภทห้อง</th></tr></thead>
+  <tbody>{% for r in rows %}
+  <tr><td>{{ r.building_name }}</td><td>{{ r.floors }}</td><td>{{ r.location }}</td>
+      <td>{{ r.room_number or '-' }}</td><td>{{ r.floor or '-' }}</td><td>{{ r.room_type or '-' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}
