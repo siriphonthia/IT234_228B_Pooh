@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'แก้ไข' if r else 'เพิ่ม' }}ใบแจ้งซ่อม{% endblock %}
+{% block content %}
+<h1>{{ 'แก้ไขใบแจ้งซ่อม #' ~ r.request_id if r else 'เพิ่มใบแจ้งซ่อม' }}</h1>
+<form class="card" method="post" style="max-width:640px">
+  <label for="asset_id">อุปกรณ์</label>
+  <select id="asset_id" name="asset_id" required>
+    {% for a in assets %}<option value="{{ a.asset_id }}" {{ 'selected' if r and r.asset_id==a.asset_id }}>
+      {{ a.asset_name }} ({{ a.building_name }} ห้อง {{ a.room_number }})</option>{% endfor %}
+  </select>
+  <label for="employee_id">ผู้แจ้ง</label>
+  <select id="employee_id" name="employee_id" required>
+    {% for e in emps %}<option value="{{ e.employee_id }}" {{ 'selected' if r and r.employee_id==e.employee_id }}>{{ e.emp_name }} ({{ e.dept_name }})</option>{% endfor %}
+  </select>
+  <label for="issue">อาการที่พบ</label>
+  <textarea id="issue" name="issue" rows="3" required>{{ r.issue if r else '' }}</textarea>
+  <label for="priority">ความสำคัญ</label>
+  <select id="priority" name="priority">
+    {% for p in priorities %}<option {{ 'selected' if (r and r.priority==p) or (not r and p=='ปกติ') }}>{{ p }}</option>{% endfor %}
+  </select>
+  <label for="status">สถานะ</label>
+  <select id="status" name="status">
+    {% for s in statuses %}<option {{ 'selected' if r and r.status==s }}>{{ s }}</option>{% endfor %}
+  </select>
+  <label for="tech_id">ช่างผู้รับผิดชอบ</label>
+  <select id="tech_id" name="tech_id">
+    <option value="">ยังไม่มอบหมาย</option>
+    {% for t in techs %}<option value="{{ t.tech_id }}" {{ 'selected' if r and r.tech_id==t.tech_id }}>{{ t.tech_name }} ({{ t.specialty }})</option>{% endfor %}
+  </select>
+  <label for="request_date">วันที่แจ้ง</label>
+  <input id="request_date" type="date" name="request_date" required value="{{ today }}">
+  <p style="margin-top:18px"><button class="btn" type="submit">บันทึก</button>
+     <a class="btn ghost" href="{{ url_for('requests_list') }}">ยกเลิก</a></p>
+</form>
+{% endblock %}
