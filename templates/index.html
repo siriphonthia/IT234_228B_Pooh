@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block title %}แดชบอร์ด{% endblock %} {% block content %}
+ภาพรวมงานแจ้งซ่อม
+{{ stats.total }}ใบแจ้งซ่อมทั้งหมด
+{{ stats.pending }}รอดำเนินการ
+{{ stats.working }}กำลังซ่อม
+{{ stats.done }}เสร็จสิ้น
+จำนวนใบแจ้งซ่อมแยกตามอาคาร
+{% set mx = (by_building|map(attribute='cnt')|max) if by_building else 1 %} {% for b in by_building %}
+{{ b.building_name }} {{ b.cnt }}
+{% endfor %}
+แผนกที่แจ้งซ่อมมากที่สุด
+{% for d in by_dept %}{% endfor %}
+แผนก	ใบแจ้งซ่อม
+{{ d.dept_name }}	{{ d.cnt }}
+ช่างที่รับงานมากที่สุด
+{% for t in by_tech %}{% endfor %}
+ชื่อช่าง	ความถนัด	งาน
+{{ t.tech_name }}	{{ t.specialty }}	{{ t.cnt }}
+งานด่วนที่ยังไม่เสร็จ
+{% for r in urgent %} {% else %}{% endfor %}
+อุปกรณ์	สถานที่	อาการ	ความสำคัญ	สถานะ	ช่าง
+{{ r.asset_name }}	{{ r.building_name }} ห้อง {{ r.room_number }}	{{ r.issue }}	{{ r.priority }}	{{ r.status }}	{{ r.tech_name or 'ยังไม่มอบหมาย' }}
+ไม่มีงานด่วนค้างอยู่
+{% endblock %}
