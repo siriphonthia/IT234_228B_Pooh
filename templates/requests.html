@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}ใบแจ้งซ่อม{% endblock %}
+{% block content %}
+<h1>ใบแจ้งซ่อม</h1>
+<form class="toolbar" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="ค้นหาอาการ อุปกรณ์ หรือผู้แจ้ง" aria-label="ค้นหา">
+  <select name="status" aria-label="กรองสถานะ">
+    <option value="">ทุกสถานะ</option>
+    {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s==status }}>{{ s }}</option>{% endfor %}
+  </select>
+  <button class="btn ghost" type="submit">ค้นหา</button>
+  <span class="sp"></span>
+  <a class="btn" href="{{ url_for('request_add') }}">เพิ่มใบแจ้งซ่อม</a>
+</form>
+<div class="card scroll"><table>
+  <thead><tr><th>#</th><th>วันที่</th><th>อุปกรณ์</th><th>สถานที่</th><th>อาการ</th><th>ผู้แจ้ง (แผนก)</th><th>ความสำคัญ</th><th>สถานะ</th><th>ช่าง</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.request_id }}</td><td>{{ r.request_date }}</td><td>{{ r.asset_name }}</td>
+    <td>{{ r.building_name }} ห้อง {{ r.room_number }}</td><td>{{ r.issue }}</td><td>{{ r.reporter }}<br><span class="muted">{{ r.dept_name }}</span></td>
+    <td><span class="tag {{ r.priority }}">{{ r.priority }}</span></td>
+    <td><span class="tag {{ r.status }}">{{ r.status }}</span></td>
+    <td>{{ r.tech_name or '-' }}</td>
+    <td style="white-space:nowrap">
+      <a class="btn ghost sm" href="{{ url_for('request_edit', rid=r.request_id) }}">แก้ไข</a>
+      <form class="inline" method="post" action="{{ url_for('request_delete', rid=r.request_id) }}"
+            onsubmit="return confirm('ลบใบแจ้งซ่อม #{{ r.request_id }} ใช่หรือไม่?')">
+        <button class="btn danger sm" type="submit">ลบ</button></form>
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="10" class="muted">ไม่พบใบแจ้งซ่อม ลองเปลี่ยนคำค้นหา หรือเพิ่มใบแจ้งซ่อมใหม่</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}
