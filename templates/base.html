@@ -1,5 +1,30 @@
-Smart Office แจ้งซ่อม
-แดชบอร์ด ใบแจ้งซ่อม อุปกรณ์ พนักงาน แผนก ช่าง อาคารและห้อง
-{% with msgs = get_flashed_messages(with_categories=true) %} {% for cat, m in msgs %}
-{{ m }}
-{% endfor %} {% endwith %} {% block content %}{% endblock %}
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ระบบแจ้งซ่อม{% endblock %} | Smart Office</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="{{ url_for('index') }}">Smart Office แจ้งซ่อม</a>
+  <nav>
+    <a href="{{ url_for('index') }}" class="{{ 'on' if request.endpoint=='index' }}">แดชบอร์ด</a>
+    <a href="{{ url_for('requests_list') }}" class="{{ 'on' if request.endpoint in ('requests_list','request_add','request_edit') }}">ใบแจ้งซ่อม</a>
+    <a href="{{ url_for('assets_list') }}" class="{{ 'on' if request.endpoint=='assets_list' }}">อุปกรณ์</a>
+    <a href="{{ url_for('employees_list') }}" class="{{ 'on' if request.endpoint in ('employees_list','employee_add','employee_edit') }}">พนักงาน</a>
+    <a href="{{ url_for('departments_list') }}" class="{{ 'on' if request.endpoint=='departments_list' }}">แผนก</a>
+    <a href="{{ url_for('technicians_list') }}" class="{{ 'on' if request.endpoint=='technicians_list' }}">ช่าง</a>
+    <a href="{{ url_for('locations_list') }}" class="{{ 'on' if request.endpoint=='locations_list' }}">อาคารและห้อง</a>
+  </nav>
+</div></header>
+<main>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
