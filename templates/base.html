@@ -1,0 +1,5 @@
+Smart Office แจ้งซ่อม
+แดชบอร์ด ใบแจ้งซ่อม อุปกรณ์ พนักงาน แผนก ช่าง อาคารและห้อง
+{% with msgs = get_flashed_messages(with_categories=true) %} {% for cat, m in msgs %}
+{{ m }}
+{% endfor %} {% endwith %} {% block content %}{% endblock %}
