@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}อุปกรณ์{% endblock %}
+{% block content %}
+<h1>อุปกรณ์ทั้งหมด</h1>
+<div class="card scroll"><table>
+  <thead><tr><th>ชื่ออุปกรณ์</th><th>ประเภท</th><th>Serial</th><th>วันที่ติดตั้ง</th><th>อาคาร</th><th>ห้อง</th><th>จำนวนครั้งที่ซ่อม</th></tr></thead>
+  <tbody>{% for a in rows %}
+  <tr><td>{{ a.asset_name }}</td><td>{{ a.asset_type }}</td><td>{{ a.serial_number }}</td><td>{{ a.install_date }}</td>
+      <td>{{ a.building_name }}</td><td>{{ a.room_number }}</td><td>{{ a.repair_count }}</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}
